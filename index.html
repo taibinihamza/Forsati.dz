@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1728"><meta name="description" content="فرصتي DZ - فرص العمل والمسابقات المهنية في الجزائر">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>فرصتي DZ | فرصتك تبدأ هنا</title>
+<style>
+:root{--navy:#0d1728;--navy2:#14243b;--blue:#2764d8;--gold:#f3b942;--bg:#f4f6fa;--ink:#172235;--muted:#748095;--line:#e5e9f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding-bottom:85px}
+header{background:linear-gradient(130deg,#0b1526,#1a3557);color:white;padding:22px 18px 25px;border-radius:0 0 25px 25px}
+.top{max-width:780px;margin:auto;display:flex;justify-content:space-between;align-items:center}.brand{display:flex;gap:10px;align-items:center}.mark{width:44px;height:44px;border-radius:14px;background:var(--gold);color:#172235;display:grid;place-items:center;font-size:23px;font-weight:900}.brand h1{font-size:21px;margin:0;letter-spacing:.3px}.brand small{color:#c7d4e8;font-size:11px}
+.top-pill{font-size:11px;border:1px solid #ffffff44;border-radius:99px;padding:7px 10px;color:#e5edf9}
+.hero{max-width:780px;margin:23px auto 0}.hero h2{font-size:24px;margin:0 0 6px}.hero p{font-size:13px;color:#d3dceb;margin:0 0 17px}
+.searchbox{display:flex;background:white;border-radius:14px;padding:5px;gap:5px;box-shadow:0 8px 24px #0002}.searchbox input{border:0;outline:0;flex:1;min-width:0;padding:10px;font:inherit;font-size:13px;color:#172235}.searchbox button{border:0;background:var(--gold);border-radius:10px;padding:0 17px;font-weight:800;color:#172235}
+main{max-width:780px;margin:auto;padding:18px 15px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:21px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center}.stat b{display:block;color:var(--blue);font-size:18px}.stat span{font-size:10px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:19px 2px 11px}.section-head h3{margin:0;font-size:16px}.section-head small{color:var(--muted);font-size:11px}
+.filters{display:flex;gap:7px;overflow:auto;padding:2px 0 9px}.chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:99px;padding:8px 13px;font-size:11px;color:#47536a;cursor:pointer}.chip.active{background:var(--navy);border-color:var(--navy);color:white}
+.cards{display:grid;gap:10px}.job{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 2px 8px #17223508}.company{width:44px;height:44px;border-radius:12px;background:#edf2fc;color:var(--blue);display:grid;place-items:center;font-size:18px;font-weight:800;flex-shrink:0}.jobbody{flex:1;min-width:0}.job h4{font-size:14px;margin:1px 0 5px}.companyname{font-size:11px;color:var(--muted)}.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.tag{background:#f2f5fa;color:#526079;border-radius:7px;padding:5px 7px;font-size:10px}.jobfoot{display:flex;justify-content:space-between;align-items:center;margin-top:11px}.date{font-size:10px;color:#8a94a5}.details{border:0;background:#eaf0ff;color:#2054b5;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:700}
+.empty{background:white;border:1px dashed #ccd4e2;border-radius:14px;padding:25px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
+.note{font-size:10px;line-height:1.7;color:#8a94a5;margin:16px 3px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
+.navinner{width:min(780px,100%);display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.navbtn{background:transparent;border:0;color:#788398;font-size:11px;padding:5px;display:grid;gap:3px;justify-items:center}.navbtn span{font-size:18px}.navbtn.active{color:var(--blue);font-weight:800}
+.modalback{position:fixed;inset:0;background:#08122299;display:none;align-items:flex-end;justify-content:center;z-index:10;padding:12px}.modalback.show{display:flex}.modal{background:white;border-radius:20px 20px 14px 14px;width:min(600px,100%);max-height:85vh;overflow:auto;padding:20px}.modal h3{margin:0 0 8px}.modal p{font-size:13px;line-height:1.8;color:#536077}.modal .close{float:left;border:0;background:#eef1f6;border-radius:8px;padding:7px 11px}
+.formrow{display:grid;gap:5px;margin:11px 0}.formrow label{font-size:12px;font-weight:700}.formrow input,.formrow select,.formrow textarea{border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;font-size:13px;background:white}.primary{border:0;background:var(--blue);color:white;border-radius:11px;padding:12px 16px;font-weight:800;width:100%;margin-top:8px}
+@media(min-width:600px){header{padding:25px 25px 30px}.hero h2{font-size:29px}.cards{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand"><div class="mark">ف</div><div><h1>فرصتي DZ</h1><small>فرصتك تبدأ هنا</small></div></div><span class="top-pill">الجزائر 🇩🇿</span></div>
+<section class="hero"><h2>ابحث عن فرصتك القادمة</h2><p>وظائف، مسابقات توظيف وتكوين مهني في مختلف ولايات الجزائر.</p>
+<div class="searchbox"><input id="search" placeholder="المسمى الوظيفي، الشركة أو الولاية..." aria-label="ابحث عن فرصة"><button id="searchBtn">بحث</button></div></section></header>
+<main>
+<div class="stats"><div class="stat"><b>48</b><span>ولاية جزائرية</span></div><div class="stat"><b>3</b><span>مجالات رئيسية</span></div><div class="stat"><b>مجانا</b><span>للباحثين عن عمل</span></div></div>
+<div class="section-head"><h3>تصفح حسب المجال</h3><small>اختر ما يناسبك</small></div>
+<div class="filters" id="filters"><button class="chip active" data-cat="الكل">الكل</button><button class="chip" data-cat="وظائف">وظائف</button><button class="chip" data-cat="مسابقات">مسابقات توظيف</button><button class="chip" data-cat="تكوين">تكوين مهني</button></div>
+<div class="section-head"><h3 id="heading">أحدث الفرص</h3><small id="resultCount">نماذج توضيحية</small></div>
+<div class="cards" id="cards"></div>
+<p class="note">تنبيه: الإعلانات المعروضة حاليا أمثلة توضيحية لتجربة التطبيق وليست عروض عمل حقيقية. يجب التحقق من كل إعلان من مصدره الرسمي قبل التقديم. لا تدفع أموالا لأي جهة مقابل وعد بالتوظيف.</p>
+</main>
+<nav><div class="navinner"><button class="navbtn active" data-page="home"><span>⌂</span>الرئيسية</button><button class="navbtn" data-page="saved"><span>♡</span>المحفوظات</button><button class="navbtn" data-page="submit"><span>＋</span>أضف إعلانا</button></div></nav>
+<div class="modalback" id="modal"><div class="modal" id="modalContent"></div></div>
+<script>
+const demo=[
+{id:1,title:'عون إداري',company:'نموذج إعلان توظيف',city:'الجزائر العاصمة',cat:'وظائف',type:'دوام كامل',level:'مستوى ثانوي',desc:'هذا مثال تجريبي فقط. في النسخة الفعلية نعرض شروط التوظيف والملف المطلوب ورابط الإعلان الرسمي.'},
+{id:2,title:'مسابقة توظيف على أساس الاختبار',company:'نموذج مؤسسة عمومية',city:'البليدة',cat:'مسابقات',type:'مسابقة',level:'حسب الرتبة',desc:'مثال توضيحي لمسابقات التوظيف. يجب إضافة تاريخ الإيداع والرتب المفتوحة ورابط المصدر الرسمي عند نشر إعلان حقيقي.'},
+{id:3,title:'تقني صيانة',company:'نموذج شركة خاصة',city:'وهران',cat:'وظائف',type:'دوام كامل',level:'تكوين مهني',desc:'مثال تجريبي لعرض عمل في مجال الصيانة. تفاصيل الاتصال والتقديم غير متاحة في هذا النموذج.'},
+{id:4,title:'تكوين في الإعلام الآلي',company:'نموذج مركز تكوين',city:'تيزي وزو',cat:'تكوين',type:'تكوين',level:'مبتدئ',desc:'مثال توضيحي لدورة تكوينية. في النسخة النهائية نضيف مدة التكوين وشروط التسجيل ورابط المؤسسة.'},
+{id:5,title:'مساعد محاسب',company:'نموذج إعلان خاص',city:'سطيف',cat:'وظائف',type:'دوام كامل',level:'تقني سام',desc:'هذا إعلان تجريبي غير حقيقي، وضعناه لعرض شكل بطاقات الفرص داخل التطبيق.'},
+{id:6,title:'مسابقة في قطاع الصحة',company:'نموذج قطاع عمومي',city:'قسنطينة',cat:'مسابقات',type:'مسابقة',level:'حسب الرتبة',desc:'نموذج فقط. يجب الرجوع إلى الإعلان الرسمي للتأكد من المناصب والشروط والآجال.'}
+];
+let category='الكل',page='home',saved=JSON.parse(localStorage.getItem('forsati_saved')||'[]');
+const cards=document.getElementById('cards'),modal=document.getElementById('modal'),content=document.getElementById('modalContent');
+function allJobs(){return demo}
+function render(){let q=document.getElementById('search').value.trim().toLowerCase();let arr=allJobs().filter(x=>(category==='الكل'||x.cat===category)&&(page!=='saved'||saved.includes(x.id))&&(!q||(x.title+x.company+x.city+x.cat).toLowerCase().includes(q)));
+document.getElementById('heading').textContent=page==='saved'?'الفرص المحفوظة':page==='submit'?'إضافة إعلان':'أحدث الفرص';document.getElementById('resultCount').textContent=arr.length+' نتيجة';
+cards.innerHTML='';if(page==='submit'){cards.innerHTML='<div class="empty">يمكنك اقتراح إعلان لإضافته بعد التحقق من مصدره. اضغط «أضف إعلانا» أسفل الشاشة لفتح النموذج.</div>';return}
+if(!arr.length){cards.innerHTML='<div class="empty">لا توجد نتائج مطابقة حاليا.</div>';return}
+arr.forEach(j=>{let el=document.createElement('article');el.className='job';el.innerHTML='<div class="company">فر</div><div class="jobbody"><h4></h4><div class="companyname"></div><div class="meta"><span class="tag"></span><span class="tag"></span><span class="tag"></span></div><div class="jobfoot"><span class="date">نموذج توضيحي</span><div><button class="details">التفاصيل</button> <button class="details save"></button></div></div></div>';el.querySelector('h4').textContent=j.title;el.querySelector('.companyname').textContent=j.company;let tags=el.querySelectorAll('.tag');[j.cat,j.city,j.level].forEach((t,i)=>tags[i].textContent=t);el.querySelector('.details').onclick=()=>showDetail(j);let sb=el.querySelector('.save');sb.textContent=saved.includes(j.id)?'♥':'♡';sb.onclick=()=>{saved=saved.includes(j.id)?saved.filter(x=>x!==j.id):[...saved,j.id];localStorage.setItem('forsati_saved',JSON.stringify(saved));render()};cards.appendChild(el)});
+}
+function showDetail(j){content.innerHTML='<button class="close" onclick="closeModal()">إغلاق</button><h3></h3><div class="companyname"></div><div class="meta"><span class="tag"></span><span class="tag"></span></div><p></p><p><b>ملاحظة:</b> هذا مثال تجريبي وليس عرض عمل حقيقيا. لا تتقدم ولا ترسل وثائقك قبل التحقق من المصدر الرسمي.</p>';content.querySelector('h3').textContent=j.title;content.querySelector('.companyname').textContent=j.company+' · '+j.city;content.querySelectorAll('.tag')[0].textContent=j.cat;content.querySelectorAll('.tag')[1].textContent=j.level;content.querySelector('p').textContent=j.desc;modal.classList.add('show')}
+function closeModal(){modal.classList.remove('show')}
+document.getElementById('search').addEventListener('input',render);document.getElementById('searchBtn').onclick=render;
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{category=b.dataset.cat;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));render()});
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{page=b.dataset.page;document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x===b));if(page==='submit')showForm();else render()});
+function showForm(){content.innerHTML='<button class="close" onclick="closeModal()">إغلاق</button><h3>اقتراح إعلان جديد</h3><p>هذا النموذج تجريبي؛ لا يرسل البيانات إلى خادم حاليا.</p><div class="formrow"><label>عنوان الإعلان</label><input placeholder="مثلا: عون إداري"></div><div class="formrow"><label>الجهة المعلنة</label><input placeholder="اسم المؤسسة"></div><div class="formrow"><label>الولاية</label><input placeholder="الولاية"></div><div class="formrow"><label>رابط المصدر الرسمي</label><input placeholder="https://..."></div><button class="primary" onclick="alert('النموذج للعرض فقط. سنضيف إرسال الإعلانات بعد تجهيز قاعدة البيانات والتحقق من المصادر.');closeModal()">حسنا</button>';modal.classList.add('show')}
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script></body></html>
