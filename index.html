@@ -62,7 +62,23 @@ function closeModal(){modal.classList.remove('show')}
 document.getElementById('search').addEventListener('input',render);document.getElementById('searchBtn').onclick=render;
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{category=b.dataset.cat;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));render()});
 document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{page=b.dataset.page;document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x===b));if(page==='submit')showForm();else render()});
-function showForm(){content.innerHTML='<button class="close" onclick="closeModal()">إغلاق</button><h3>اقتراح إعلان جديد</h3><p>هذا النموذج تجريبي؛ لا يرسل البيانات إلى خادم حاليا.</p><div class="formrow"><label>عنوان الإعلان</label><input placeholder="مثلا: عون إداري"></div><div class="formrow"><label>الجهة المعلنة</label><input placeholder="اسم المؤسسة"></div><div class="formrow"><label>الولاية</label><input placeholder="الولاية"></div><div class="formrow"><label>رابط المصدر الرسمي</label><input placeholder="https://..."></div><button class="primary" onclick="alert('النموذج للعرض فقط. سنضيف إرسال الإعلانات بعد تجهيز قاعدة البيانات والتحقق من المصادر.');closeModal()">حسنا</button>';modal.classList.add('show')}
+function showForm(){
+content.innerHTML = `
+<button class="close" id="closeForm">إغلاق</button>
+<h3>اقتراح إعلان جديد</h3>
+<p>هذا النموذج تجريبي؛ لا يرسل البيانات إلى خادم حاليا.</p>
+<div class="formrow"><label>عنوان الإعلان</label><input placeholder="مثلا: عون إداري"></div>
+<div class="formrow"><label>الجهة المعلنة</label><input placeholder="اسم المؤسسة"></div>
+<div class="formrow"><label>الولاية</label><input placeholder="الولاية"></div>
+<div class="formrow"><label>رابط المصدر الرسمي</label><input placeholder="https://..."></div>
+<button class="primary" id="demoSubmit">حسنا</button>`;
+content.querySelector('#closeForm').onclick = closeModal;
+content.querySelector('#demoSubmit').onclick = () => {
+alert("النموذج للعرض فقط. سنضيف إرسال الإعلانات بعد تجهيز قاعدة البيانات والتحقق من المصادر.");
+closeModal();
+};
+modal.classList.add('show');
+}
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 render();
